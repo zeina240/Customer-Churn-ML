@@ -632,23 +632,27 @@ def run_raw_vs_scaled(X_train, y_train, X_test, y_test, groups_train, cv):
     df_exp1.to_csv(TABLES_DIR / "exp1_raw_vs_scaled.csv", index=False)
 
     # Plot
-    fig, axes = plt.subplots(1, 2, figsize=(14, 5.2))
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5.6))
     melt_f1 = df_exp1.melt(id_vars="Model", value_vars=["Raw_CV_F1", "Scaled_CV_F1"], var_name="Input", value_name="CV F1")
     melt_f1["Input"] = melt_f1["Input"].map({"Raw_CV_F1": "Raw", "Scaled_CV_F1": "StandardScaler"})
     sns.barplot(data=melt_f1, x="Model", y="CV F1", hue="Input", ax=axes[0])
     axes[0].set_title("Raw vs Scaled — 5-Fold CV F1-Score")
-    axes[0].set_ylim(0, 1.0)
+    axes[0].set_ylim(0, 1.02)
     axes[0].tick_params(axis="x", rotation=25)
+    axes[0].legend_.remove()
 
     melt_auc = df_exp1.melt(id_vars="Model", value_vars=["Raw_CV_ROC_AUC", "Scaled_CV_ROC_AUC"], var_name="Input", value_name="CV ROC-AUC")
     melt_auc["Input"] = melt_auc["Input"].map({"Raw_CV_ROC_AUC": "Raw", "Scaled_CV_ROC_AUC": "StandardScaler"})
     sns.barplot(data=melt_auc, x="Model", y="CV ROC-AUC", hue="Input", ax=axes[1])
     axes[1].set_title("Raw vs Scaled — 5-Fold CV ROC-AUC")
-    axes[1].set_ylim(0.5, 1.02)
+    axes[1].set_ylim(0.5, 1.04)
     axes[1].tick_params(axis="x", rotation=25)
+    handles, labels = axes[1].get_legend_handles_labels()
+    axes[1].legend_.remove()
 
-    plt.suptitle("Experiment 1: Impact of Feature Scaling (Fit Inside Each CV Fold)", fontsize=14, y=1.02)
-    plt.tight_layout()
+    fig.legend(handles, labels, title="Feature Input", loc="upper center", ncol=2, bbox_to_anchor=(0.5, 0.99), frameon=True)
+    plt.suptitle("Experiment 1: Impact of Feature Scaling (Fit Inside Each CV Fold)", fontsize=14, y=1.06)
+    plt.tight_layout(rect=[0, 0, 1, 0.93])
     plt.savefig(PLOTS_DIR / "raw_vs_scaled.png")
     plt.close()
 
@@ -709,8 +713,10 @@ def run_feature_selection_pca(X_train, y_train, groups_train, cv):
     ax2.axhline(0.95, color="gray", linestyle="--", lw=1, label="95% threshold")
     ax2.set_ylabel("Cumulative Explained Variance", color="#C44E52")
     ax2.set_ylim(0, 1.05)
-    plt.title("PCA Explained Variance on Standardized Training Features")
-    fig.legend(loc="center right", bbox_to_anchor=(0.88, 0.45))
+    plt.title("PCA Explained Variance on Standardized Training Features", pad=12)
+    h1, l1 = ax1.get_legend_handles_labels()
+    h2, l2 = ax2.get_legend_handles_labels()
+    ax1.legend(h1 + h2, l1 + l2, loc="center right", bbox_to_anchor=(0.98, 0.50), frameon=True)
     plt.tight_layout()
     plt.savefig(PLOTS_DIR / "pca_explained_variance.png")
     plt.close()
@@ -892,7 +898,7 @@ def run_tuning_and_bias_variance(X_train, y_train, groups_train, cv):
         "C (Inverse Regularization)",
         X_train, y_train, cv, groups_train,
         PLOTS_DIR / "underfit_overfit_logreg.png",
-        "Regularization Curve — Logistic Regression (Small C Underfits)",
+        "Regularization Curve — Logistic Regression (Underfits Due to Linear Boundary)",
         log_x=True,
     )
     lr_curve.to_csv(TABLES_DIR / "curve_logreg_c.csv", index=False)
@@ -1342,15 +1348,17 @@ def run_robustness_and_error_analysis(
     plt.savefig(PLOTS_DIR / "robustness_missing_and_noise.png")
     plt.close()
 
-    fig, ax = plt.subplots(figsize=(10.5, 5.5))
+    fig, ax = plt.subplots(figsize=(10.5, 5.8))
     colors = ["#55A868" if d >= -0.02 else "#DD8452" if d >= -0.10 else "#C44E52" for d in shift_df["Delta_F1"]]
-    ax.barh(shift_df["Scenario"], shift_df["F1"], color=colors)
+    bars = ax.barh(shift_df["Scenario"], shift_df["F1"], color=colors)
     ax.axvline(clean_m["F1"], color="black", linestyle="--", lw=1.2, label=f"Clean F1 ({clean_m['F1']:.3f})")
+    for bar, val in zip(bars, shift_df["F1"]):
+        ax.text(val + 0.012, bar.get_y() + bar.get_height() / 2, f"{val:.3f}", va="center", fontsize=8.5)
     ax.set_xlabel("F1-Score (Test Copy Under Shift)")
-    ax.set_title(f"Experiment 5: Distribution Shift Impact — {winner_name} (t={threshold:.2f})")
+    ax.set_title(f"Experiment 5: Distribution Shift Impact — {winner_name} (t={threshold:.2f})", pad=38)
     ax.invert_yaxis()
     ax.set_xlim(0, 1.05)
-    ax.legend()
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), frameon=True)
     plt.tight_layout()
     plt.savefig(PLOTS_DIR / "robustness_distribution_shift.png")
     plt.close()
@@ -1435,7 +1443,10 @@ def run_robustness_and_error_analysis(
     axes[0].set_ylabel("Predicted Churn Score")
     axes[0].legend()
 
-    sns.barplot(data=sub_df, y="Subgroup", x="Error_Rate", ax=axes[1], color="#C44E52")
+    bars = sns.barplot(data=sub_df, y="Subgroup", x="Error_Rate", ax=axes[1], color="#C44E52")
+    for p, (_, r) in zip(axes[1].patches, sub_df.iterrows()):
+        axes[1].text(p.get_width() + 0.01, p.get_y() + p.get_height() / 2, f"{r['Error_Rate']:.3f} (n={int(r['N'])})", va="center", fontsize=8)
+    axes[1].set_xlim(0, 0.65)
     axes[1].set_title("Error Rate by Customer Subgroup (Test Set)")
     axes[1].set_xlabel("Error Rate ((FP + FN) / N)")
     plt.tight_layout()

@@ -205,9 +205,9 @@ with st.sidebar:
     st.caption("Target encoding: `0 = Stayed`, `1 = Churned`.")
 
 st.info(
-    "**Important Interpretation Notice:** The score shown below is an **uncalibrated model score** "
-    "(confidence-like ranking signal), **not** a guaranteed true probability. It should be used by "
-    "a retention analyst to prioritize outreach alongside human judgment and customer context."
+    "**Important Interpretation Notice:** The score shown below is a **model risk score** "
+    "(SVM with internal Platt scaling — *not* guaranteed to be a reliably calibrated real-world probability "
+    "without ongoing domain recalibration). Use it to prioritize outreach alongside human judgment."
 )
 
 st.header("Customer Details (Unseen Input)")
@@ -240,7 +240,7 @@ with st.form("customer_details"):
     with middle:
         st.subheader("Calls and Usage")
         call_failure = st.slider("Call Failure", 0, 36, 6, 1)
-        seconds_of_use = st.slider("Seconds of Use", 0, 17090, 2990, 10)
+        seconds_of_use = st.slider("Seconds of Use", 0, 17090, 2990, 1)
         frequency_of_use = st.slider("Frequency of Use (calls)", 0, 255, 54, 1)
         distinct_called_numbers = st.slider("Distinct Called Numbers", 0, 97, 21, 1)
 
@@ -289,11 +289,11 @@ if submitted:
                 st.write(f"Score ({churn_score:.3f}) < active threshold ({threshold:.2f}).")
 
         with score_col:
-            st.metric("Raw Uncalibrated Churn Score", f"{churn_score:.1%}")
+            st.metric("Model Churn Risk Score", f"{churn_score:.1%}")
             st.progress(min(max(churn_score, 0.0), 1.0))
             st.caption(
-                "Do not interpret this percentage as an exact real-world churn frequency "
-                "without probability calibration and ongoing monitoring."
+                "Internal Platt-scaled ranking score — do not interpret as an exact "
+                "real-world churn frequency without ongoing domain calibration."
             )
 
         st.subheader("Recommended Operational Action")
@@ -325,7 +325,7 @@ with st.expander("Limitations, Intended User, and Error Cost Context"):
   - **False Negative (FN):** Missing a true churner → lost future subscriber revenue (much higher cost).
   - **False Positive (FP):** Flagging a loyal customer → unnecessary retention offer / contact cost (lower cost).
 - **Model Limitations:**
-  - Scores are **uncalibrated** ranking scores, not guaranteed reliable probabilities.
+  - Scores are **not guaranteed to be calibrated true probabilities** (SVM uses internal Platt scaling, and mid-range bins show variance on the holdout set).
   - Trained on a single historical dataset (Iranian Churn Dataset, UCI ID 563, 2,850 unique records after deduplication); behavior may differ under market or tariff changes (**distribution shift**).
   - Excludes `Status` and `Customer Value` to avoid leakage/derived proxy reliance; some customers share identical input features with conflicting labels, imposing an irreducible error floor.
   - Not suitable for fully automated account actions without human review.
