@@ -1,0 +1,8 @@
+Model,Type,Raw_CV_Accuracy,Scaled_CV_Accuracy,Raw_CV_F1,Scaled_CV_F1,Delta_F1,Raw_CV_ROC_AUC,Scaled_CV_ROC_AUC,Delta_ROC_AUC,Raw_CV_Recall,Scaled_CV_Recall,Raw_CV_Precision,Scaled_CV_Precision
+KNN (k=5),Distance / Margin / Linear,0.8232,0.9404,0.3695,0.7998,0.4304,0.8045,0.9625,0.158,0.3335,0.7734,0.4194,0.8332
+KNN (k=11),Distance / Margin / Linear,0.8364,0.936,0.2811,0.7739,0.4928,0.7993,0.971,0.1718,0.2072,0.706,0.4497,0.8624
+SVM (RBF),Distance / Margin / Linear,0.6342,0.8755,0.4266,0.6972,0.2707,0.7864,0.9598,0.1734,0.8684,0.9132,0.2828,0.5653
+Logistic Regression,Distance / Margin / Linear,0.8158,0.8184,0.5937,0.5977,0.004,0.926,0.9257,-0.0003,0.8571,0.8599,0.4549,0.4585
+Gaussian Naive Bayes,Tree / Probabilistic,0.7395,0.7408,0.5226,0.523,0.0005,0.8913,0.8897,-0.0016,0.9105,0.9077,0.3665,0.3674
+Decision Tree,Tree / Probabilistic,0.9334,0.9334,0.7905,0.7913,0.0008,0.8832,0.8845,0.0012,0.8043,0.807,0.7796,0.7781
+Random Forest,Tree / Probabilistic,0.9535,0.9531,0.856,0.8549,-0.0011,0.9829,0.9828,-0.0001,0.8853,0.8853,0.8322,0.8302

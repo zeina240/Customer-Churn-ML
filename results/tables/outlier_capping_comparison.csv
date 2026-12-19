@@ -1,0 +1,16 @@
+Strategy,Model,CV_F1_mean,CV_F1_std,CV_ROC_AUC_mean,CV_ROC_AUC_std
+No Capping (Keep Real Extremes),Logistic Regression,0.5977,0.0192,0.9257,0.0102
+No Capping (Keep Real Extremes),KNN (k=5),0.7998,0.0556,0.9625,0.0219
+No Capping (Keep Real Extremes),SVM (RBF),0.6972,0.0177,0.9598,0.0056
+No Capping (Keep Real Extremes),Decision Tree,0.7905,0.0578,0.8832,0.0409
+No Capping (Keep Real Extremes),Random Forest,0.856,0.0137,0.9829,0.0051
+"IQR Winsorizing (1.5xIQR, train-fit)",Logistic Regression,0.5986,0.0272,0.9286,0.0084
+"IQR Winsorizing (1.5xIQR, train-fit)",KNN (k=5),0.7952,0.0448,0.9637,0.0214
+"IQR Winsorizing (1.5xIQR, train-fit)",SVM (RBF),0.6769,0.0226,0.9602,0.0057
+"IQR Winsorizing (1.5xIQR, train-fit)",Decision Tree,0.7828,0.0615,0.8789,0.0445
+"IQR Winsorizing (1.5xIQR, train-fit)",Random Forest,0.8459,0.0238,0.9821,0.005
+"Percentile Clipping (1%-99%, train-fit)",Logistic Regression,0.5977,0.0192,0.9259,0.0102
+"Percentile Clipping (1%-99%, train-fit)",KNN (k=5),0.7986,0.0543,0.9623,0.0216
+"Percentile Clipping (1%-99%, train-fit)",SVM (RBF),0.6975,0.0105,0.9603,0.0056
+"Percentile Clipping (1%-99%, train-fit)",Decision Tree,0.7866,0.0529,0.8801,0.0355
+"Percentile Clipping (1%-99%, train-fit)",Random Forest,0.856,0.0137,0.9829,0.0051

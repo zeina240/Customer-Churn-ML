@@ -1,0 +1,12 @@
+Feature,Mutual_Info,ANOVA_F,ANOVA_p_value,RF_Gini_Importance,RF_Permutation_F1_Drop
+Frequency of use,0.0886,220.45,1.134e-47,0.1904,0.2136
+Complains,0.1156,1089.34,1.383e-195,0.1675,0.1472
+Seconds of Use,0.1144,216.34,7.474e-47,0.1672,0.1568
+Frequency of SMS,0.0387,113.05,8.399e-26,0.1204,0.0933
+Distinct Called Numbers,0.059,174.26,2.15e-38,0.0898,0.0678
+Subscription  Length,0.0193,2.89,0.08914,0.0885,0.1102
+Call  Failure,0.0103,0.11,0.7455,0.0622,0.0767
+Charge  Amount,0.0375,89.19,8.56e-21,0.0413,0.058
+Age,0.0056,0.7,0.4044,0.0354,0.0165
+Age Group,0.0128,0.19,0.6636,0.0345,0.0091
+Tariff Plan,0.0076,23.74,1.177e-06,0.0027,0.0

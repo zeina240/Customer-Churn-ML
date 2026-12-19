@@ -1,0 +1,12 @@
+Feature,Min,Max,Range,Std
+Seconds of Use,0.0,17090.0,17090.0,4212.6398
+Frequency of SMS,0.0,522.0,522.0,112.5253
+Frequency of use,0.0,255.0,255.0,57.085
+Distinct Called Numbers,0.0,97.0,97.0,17.1061
+Age,15.0,55.0,40.0,8.8078
+Subscription  Length,3.0,47.0,44.0,8.7202
+Call  Failure,0.0,36.0,36.0,7.2991
+Charge  Amount,0.0,10.0,10.0,1.5632
+Age Group,1.0,5.0,4.0,0.8895
+Complains,0.0,1.0,1.0,0.2764
+Tariff Plan,1.0,2.0,1.0,0.2662

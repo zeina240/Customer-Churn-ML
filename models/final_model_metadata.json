@@ -1,0 +1,18 @@
+{
+  "model_name": "SVM (RBF)",
+  "artifact": "models/final_model_pipeline.pkl",
+  "selection_method": "5-fold StratifiedGroupKFold CV (zero test peeking)",
+  "default_threshold": 0.5,
+  "f1_optimal_threshold": 0.405,
+  "cost_3to1_threshold": 0.235,
+  "cost_5to1_threshold": 0.2,
+  "cost_10to1_threshold": 0.095,
+  "recommended_threshold": 0.2,
+  "threshold": 0.2,
+  "recommended_policy": "Cost-Optimal 5:1 (FN cost = 5x FP cost, chosen on OOF validation)",
+  "brier_score_oof": 0.0363,
+  "brier_score_test": 0.0349,
+  "test_roc_auc": 0.9724,
+  "test_pr_auc": 0.9283,
+  "note": "Predicted scores are uncalibrated class score estimates, not guaranteed true probabilities."
+}

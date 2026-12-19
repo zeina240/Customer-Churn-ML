@@ -1,0 +1,74 @@
+{
+  "random_state": 42,
+  "data_integrity": {
+    "raw_rows": 3150,
+    "raw_cols": 14,
+    "missing_values": 0,
+    "exact_duplicates_removed": 300,
+    "cleaned_rows": 2850,
+    "model_features": 11,
+    "feature_names": [
+      "Call  Failure",
+      "Complains",
+      "Subscription  Length",
+      "Charge  Amount",
+      "Seconds of Use",
+      "Frequency of use",
+      "Frequency of SMS",
+      "Distinct Called Numbers",
+      "Age Group",
+      "Tariff Plan",
+      "Age"
+    ],
+    "dropped_columns": [
+      "Status",
+      "Customer Value"
+    ],
+    "train_rows": 2280,
+    "test_rows": 570,
+    "train_churn_rate": 0.1566,
+    "test_churn_rate": 0.1561,
+    "overlapping_feature_groups_train_test": 0,
+    "conflicting_label_groups_raw_13_features": 14,
+    "conflicting_label_groups_dedup_11_features": 22,
+    "age_group_to_age_mapping": {
+      "1": [
+        15
+      ],
+      "2": [
+        25
+      ],
+      "3": [
+        30
+      ],
+      "4": [
+        45
+      ],
+      "5": [
+        55
+      ]
+    },
+    "age_and_age_group_one_to_one": true
+  },
+  "knn_scratch_passed": true,
+  "knn_scratch_synthetic_exact": true,
+  "cv_winner_model": "SVM (RBF)",
+  "final_model_metadata": {
+    "model_name": "SVM (RBF)",
+    "artifact": "models/final_model_pipeline.pkl",
+    "selection_method": "5-fold StratifiedGroupKFold CV (zero test peeking)",
+    "default_threshold": 0.5,
+    "f1_optimal_threshold": 0.405,
+    "cost_3to1_threshold": 0.235,
+    "cost_5to1_threshold": 0.2,
+    "cost_10to1_threshold": 0.095,
+    "recommended_threshold": 0.2,
+    "threshold": 0.2,
+    "recommended_policy": "Cost-Optimal 5:1 (FN cost = 5x FP cost, chosen on OOF validation)",
+    "brier_score_oof": 0.0363,
+    "brier_score_test": 0.0349,
+    "test_roc_auc": 0.9724,
+    "test_pr_auc": 0.9283,
+    "note": "Predicted scores are uncalibrated class score estimates, not guaranteed true probabilities."
+  }
+}

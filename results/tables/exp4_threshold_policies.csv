@@ -1,0 +1,6 @@
+Policy,Threshold,FN_FP_Cost_Ratio,Val_Precision,Val_Recall,Val_F1,Val_Cost_per_100,Test_Precision,Test_Recall,Test_F1,Test_TN,Test_FP,Test_FN,Test_TP,Test_Cost_per_100,Test_Dollar_Cost_at_100FP
+Default (0.50),0.5,5:1,0.8815,0.8123,0.8455,16.4,0.8875,0.7978,0.8402,472,9,18,71,17.37,9900
+F1-Optimal (OOF),0.405,5:1,0.8718,0.8571,0.8644,13.16,0.881,0.8315,0.8555,471,10,15,74,14.91,8500
+Cost-Optimal 3:1 (OOF),0.235,3:1,0.8136,0.9048,0.8568,7.72,0.8298,0.8764,0.8525,465,16,11,78,8.6,4900
+"Cost-Optimal 5:1 (OOF, Recommended)",0.2,5:1,0.7932,0.9132,0.849,10.53,0.8163,0.8989,0.8556,463,18,9,80,11.05,6300
+Cost-Optimal 10:1 (OOF),0.095,10:1,0.7053,0.9384,0.8053,15.79,0.7034,0.9326,0.8019,446,35,6,83,16.67,9500

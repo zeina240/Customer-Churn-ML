@@ -1,0 +1,5 @@
+Outcome,Count,Call  Failure,Complains,Subscription  Length,Seconds of Use,Frequency of use,Frequency of SMS,Distinct Called Numbers,Age,y_prob,In_Conflicting_Group
+FN,9,6.556,0.0,33.889,2650.333,37.111,9.667,13.778,27.222,0.081,0.111
+FP,18,5.111,0.0,37.833,941.556,18.0,11.889,8.167,29.722,0.518,0.167
+TN,463,8.03,0.022,32.888,5060.052,79.197,88.093,26.43,31.339,0.024,0.002
+TP,80,7.838,0.375,31.712,1322.075,26.638,17.862,11.775,32.062,0.828,0.038
